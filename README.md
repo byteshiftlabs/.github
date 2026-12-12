@@ -11,10 +11,6 @@ doesn't define its own:
 - `.github/PULL_REQUEST_TEMPLATE.md`
 - `.github/ISSUE_TEMPLATE/`
 
-This `README.md` also renders as the profile README on the account page —
-that's a side effect of the special repo name, not the primary purpose of
-this file.
-
 ## What lives here
 
 | Path | Purpose | How it applies |
@@ -54,13 +50,13 @@ Pin to a tag (`@v1`) instead of `@main` once this repo has releases, so a
 change here can't silently change every downstream repo's CI in the same
 push.
 
-Two reusable workflows exist right now, modeled on the two stacks actually
-in use:
+Three reusable workflows exist:
 
 - `reusable-cpp-ci.yml` — CMake + cppcheck (built from source, cached per
   runner image) + CTest + optional Sphinx docs
 - `reusable-python-ci.yml` — pytest matrix + optional pinned-lockfile job +
   ruff + wheel build/smoke-test
+- `reusable-label-sync.yml` — applies the labels in `labels.json`
 
 Add a new reusable workflow here, rather than a one-off in a single repo,
 the next time a different stack (Rust, embedded/CMake-without-cppcheck,
@@ -68,7 +64,4 @@ etc.) needs CI.
 
 ## Status
 
-Not yet consumed by any repo. `gbglow` and `premise` currently have their
-own inline `ci.yml`; migrating them to call these reusable workflows, and
-copying `docs/CLAUDE-CONVENTIONS.md` into their local `CLAUDE.md`, is
-follow-up work.
+`gbglow` uses the label sync workflow. No public repo calls the CI workflows yet.
